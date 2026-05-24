@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Anmol Kashyap | Full Stack & AI Engineer</title>
+    <style>
+        /* --- CSS STYLING --- */
+        :root {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --accent-color: #38bdf8;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --font-stack: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            font-family: var(--font-stack);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Navigation */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background-color: rgba(15, 23, 42, 0.9);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1.5rem 2rem;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--text-main);
+            text-decoration: none;
+        }
+
+        .logo span {
+            color: var(--accent-color);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            color: var(--accent-color);
+        }
+
+        /* Sections General */
+        section {
+            padding: 8rem 2rem 4rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: -10px;
+            width: 50px;
+            height: 4px;
+            background-color: var(--accent-color);
+            border-radius: 2px;
+        }
+
+        /* Hero Section */
+        #hero {
+            align-items: flex-start;
+            justify-content: center;
+        }
+
+        .hero-pre {
+            color: var(--accent-color);
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+
+        .hero-title {
+            font-size: 4rem;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+        }
+
+        .typewriter {
+            color: var(--text-muted);
+            font-size: 2rem;
+            margin-bottom: 2rem;
+            height: 40px;
+        }
+
+        .cta-btn {
+            display: inline-block;
+            padding: 0.8rem 2rem;
+            background-color: transparent;
+            color: var(--accent-color);
+            border: 2px solid var(--accent-color);
+            border-radius: 5px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .cta-btn:hover {
+            background-color: var(--accent-color);
+            color: var(--bg-color);
+            box-shadow: 0 0 20px rgba(56, 189, 248, 0.4);
+        }
+
+        /* About / Experience Grid */
+        .about-content {
+            display: grid;
+            grid-template-columns: 2s 1fr;
+            gap: 4rem;
+        }
+
+        @media (max-width: 768px) {
+            .about-content { grid-template-columns: 1fr; }
+            .hero-title { font-size: 2.8rem; }
+            .nav-links { display: none; } /* Simplified for single file stack */
+        }
+
+        /* Skills Grid */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .skill-card {
+            background-color: var(--card-bg);
+            padding: 2rem;
+            border-radius: 8px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: transform 0.3s;
+        }
+
+        .skill-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .skill-card h3 {
+            color: var(--accent-color);
+            margin-bottom: 1rem;
+        }
+
+        .skill-card ul {
+            list-style: none;
+        }
+
+        .skill-card li {
+            margin-bottom: 0.5rem;
+            color: var(--text-muted);
+            display: flex;
+            align-items: center;
+        }
+
+        .skill-card li::before {
+            content: '▹';
+            color: var(--accent-color);
+            margin-right: 8px;
+        }
+
+        /* Projects Section */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+        }
+
+        .project-card {
+            background-color: var(--card-bg);
+            border-radius: 8px;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+
+        .project-info {
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            flex-grow: 1;
+        }
+
+        .project-title {
+            font-size: 1.4rem;
+            margin-bottom: 1rem;
+        }
+
+        .project-desc {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .project-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .project-tags span {
+            background-color: rgba(56, 189, 248, 0.1);
+            color: var(--accent-color);
+            padding: 0.2rem 0.6rem;
+            border-radius: 4px;
+            font-size: 0.8rem;
+        }
+
+        /* Contact Section */
+        #contact {
+            align-items: center;
+            text-align: center;
+            min-height: 80vh;
+        }
+
+        .contact-container {
+            max-width: 600px;
+        }
+
+        .contact-text {
+            color: var(--text-muted);
+            margin-bottom: 2rem;
+            font-size: 1.1rem;
+        }
+
+        footer {
+            text-align: center;
+            padding: 2rem;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <nav>
+            <a href="#hero" class="logo">Anmol<span>.</span></a>
+            <ul class="nav-links">
+                <li><a href="#hero" class="nav-item active">Home</a></li>
+                <li><a href="#about" class="nav-item">About</a></li>
+                <li><a href="#skills" class="nav-item">Skills</a></li>
+                <li><a href="#projects" class="nav-item">Projects</a></li>
+                <li><a href="#contact" class="nav-item">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section id="hero">
+        <p class="hero-pre">Hi, my name is</p>
+        <h1 class="hero-title">Anmol Kashyap.</h1>
+        <div class="typewriter" id="typewriter"></div>
+        <p class="project-desc" style="max-width: 600px; font-size: 1.2rem; margin-bottom: 3rem;">
+            I architect robust full-stack applications and integrate intelligent machine learning systems to solve complex modern challenges.
+        </p>
+        <a href="#projects" class="cta-btn">View My Work</a>
+    </section>
+
+    <section id="about">
+        <h2 class="section-title">About Me</h2>
+        <div class="about-content">
+            <div>
+                <p style="margin-bottom: 1.5rem; color: var(--text-muted);">
+                    I am a forward-thinking engineer specializing in bridging the gap between traditional full-stack web architectures and cutting-edge artificial intelligence systems. My development philosophy centers around clean code, scalable architecture, and meaningful AI deployment.
+                </p>
+                <p style="color: var(--text-muted);">
+                    Whether it's building performant backend infrastructures or fine-tuning neural models for contextual processing, I enjoy breaking down ambitious concepts into production-ready deployment layers.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <section id="skills">
+        <h2 class="section-title">Technical Expertise</h2>
+        <div class="skills-grid">
+            <div class="skill-card">
+                <h3>AI & Data Science</h3>
+                <ul>
+                    <li>Machine Learning & Deep Learning</li>
+                    <li>LLM Integration & Prompt Tuning</li>
+                    <li>Natural Language Processing (NLP)</li>
+                    <li>Python (PyTorch / TensorFlow)</li>
+                </ul>
+            </div>
+            <div class="skill-card">
+                <h3>Backend Architecture</h3>
+                <ul>
+                    <li>Node.js / Express</li>
+                    <li>Python (FastAPI / Django)</li>
+                    <li>RESTful & GraphQL APIs</li>
+                    <li>Microservices Design</li>
+                </ul>
+            </div>
+            <div class="skill-card">
+                <h3>Frontend Development</h3>
+                <ul>
+                    <li>React.js / Next.js</li>
+                    <li>Modern JavaScript / TypeScript</li>
+                    <li>CSS3 / Tailwind CSS</li>
+                    <li>Responsive UI/UX Implementation</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section id="projects">
+        <h2 class="section-title">Featured Work</h2>
+        <div class="projects-grid">
+            <div class="project-card">
+                <div class="project-info">
+                    <div>
+                        <h3 class="project-title">Intelligent Analytics Engine</h3>
+                        <p class="project-desc">A full-stack dashboard utilizing integrated ML pipelines to track, evaluate, and predict user retention and business metrics in real time.</p>
+                    </div>
+                    <div class="project-tags">
+                        <span>React</span>
+                        <span>FastAPI</span>
+                        <span>Python</span>
+                        <span>Scikit-Learn</span>
+                    </div>
+                </div>
+            </div>
+            <div class="project-card">
+                <div class="project-info">
+                    <div>
+                        <h3 class="project-title">Autonomous Agent Interface</h3>
+                        <p class="project-desc">A streamlined chat and task orchestration platform connecting secure enterprise relational databases directly to Large Language Models safely.</p>
+                    </div>
+                    <div class="project-tags">
+                        <span>Next.js</span>
+                        <span>Node.js</span>
+                        <span>LangChain</span>
+                        <span>VectorDB</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact">
+        <div class="contact-container">
+            <h2 class="section-title" style="display: block; text-align: center;">Get In Touch</h2>
+            <p class="contact-text">
+                I am actively looking for new opportunities, collaborations, or engineering challenges to tackle. If you want to talk about Full Stack systems or Artificial Intelligence, drop me a message!
+            </p>
+            <a href="mailto:your.email@example.com" class="cta-btn">Connect via Email</a>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 Anmol Kashyap. Built with Passion & Code.</p>
+    </footer>
+
+    <script>
+        // --- Typewriter Effect ---
+        const words = ["Full Stack Engineer.", "AI & Machine Learning Engineer.", "Problem Solver."];
+        let i = 0;
+        let timer;
+
+        function typingEffect() {
+            let word = words[i].split("");
+            var loopTyping = function() {
+                if (word.length > 0) {
+                    document.getElementById('typewriter').innerHTML += word.shift();
+                } else {
+                    setTimeout(deletingEffect, 2000);
+                    return false;
+                }
+                timer = setTimeout(loopTyping, 100);
+            };
+            loopTyping();
+        }
+
+        function deletingEffect() {
+            let word = words[i].split("");
+            var loopDeleting = function() {
+                if (word.length > 0) {
+                    word.pop();
+                    document.getElementById('typewriter').innerHTML = word.join("");
+                } else {
+                    if (words.length > (i + 1)) {
+                        i++;
+                    } else {
+                        i = 0;
+                    }
+                    setTimeout(typingEffect, 500);
+                    return false;
+                }
+                timer = setTimeout(loopDeleting, 60);
+            };
+            loopDeleting();
+        }
+
+        // Start typing effect on DOM load
+        document.addEventListener("DOMContentLoaded", function() {
+            typingEffect();
+        });
+
+        // --- Active Navigation Highlight ---
+        const sections = document.querySelectorAll("section");
+        const navItems = document.querySelectorAll(".nav-item");
+
+        window.addEventListener("scroll", () => {
+            let current = "";
+            sections.forEach((section) => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if (pageYOffset >= sectionTop - sectionHeight / 3) {
+                    current = section.getAttribute("id");
+                }
+            });
+
+            navItems.forEach((item) => {
+                item.classList.remove("active");
+                if (item.getAttribute("href").includes(current)) {
+                    item.classList.add("active");
+                }
+            });
+        });
+    </script>
+</body>
+</html>
